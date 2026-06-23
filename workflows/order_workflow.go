@@ -14,7 +14,7 @@ import (
 // defaultRetryPolicy for all activities.
 // Temporal will automatically retry on activity failure according to this policy.
 var defaultRetryPolicy = &temporal.RetryPolicy{
-	InitialInterval:    time.Second,      // wait 1 second before first retry
+	InitialInterval:    time.Second,     // wait 1 second before first retry
 	BackoffCoefficient: 2.0,             // exponential backoff: 1s, 2s, 4s, 8s...
 	MaximumInterval:    time.Minute * 1, // max wait 1 minute
 	MaximumAttempts:    3,               // max 3 retry attempts
@@ -171,8 +171,8 @@ func GetPaymentActivityOptions(ctx workflow.Context) workflow.Context {
 		RetryPolicy: &temporal.RetryPolicy{
 			MaximumAttempts: 2, // payment only needs 2 retries
 			NonRetryableErrorTypes: []string{
-				"CardDeclinedError",    // if card is declined, don't retry
-				"InsufficientFunds",    // if insufficient funds, don't retry
+				"CardDeclinedError", // if card is declined, don't retry
+				"InsufficientFunds", // if insufficient funds, don't retry
 			},
 		},
 		ScheduleToStartTimeout: 30 * time.Second,

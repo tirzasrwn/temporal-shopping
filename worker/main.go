@@ -18,7 +18,7 @@ func main() {
 	// Connect to Temporal server
 	// Change HostPort to your cluster address (e.g. in K8s: temporal-frontend:7233)
 	c, err := client.Dial(client.Options{
-		HostPort:  "localhost:7233",    // default for local dev
+		HostPort:  "localhost:7233",   // default for local dev
 		Namespace: "shopping-service", // namespace isolating this service
 	})
 	if err != nil {
